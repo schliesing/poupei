@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Entrar · PouPei</title>
+  <meta name="description" content="PouPei: suas finanças em jogo. Entre com sua conta Google.">
+  <meta name="theme-color" content="#F4F2EE">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PouPei">
+  <meta property="og:title" content="PouPei — suas finanças em jogo">
+  <meta property="og:description" content="Salário, gastos e um plano de economia com metas, num painel visual e gamificado.">
+  <meta property="og:url" content="https://poupei.licitatech.online/">
+  <meta property="og:image" content="https://poupei.licitatech.online/pub/img/og-poupei.jpg?v=2">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Porquinho verde do PouPei">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/pr-192.png?v=7">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=7">
+  <link rel="manifest" href="/manifest.json?v=7">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/pub/pub.css">
+</head>
+<body>
+  <main class="entrar">
+    <div class="cartao">
+      <div class="lado-ilu">
+        <span class="bolha">Bora organizar? 🐷</span>
+        <img src="/pub/img/ilu-entrar.webp" alt="Personagem acenando ao lado de um porquinho verde">
+      </div>
+      <div class="lado-form">
+        <a class="logo" href="/pub/entrar.html"><img src="/icons/logo.webp" alt=""><span><i class="w">Pou<b>Pei</b></i><small>suas finanças em jogo</small></span></a>
+        <h1>Seu salário vira um jogo que você ganha todo mês.</h1>
+        <p class="mut">Lance os gastos, veja os vazamentos e acompanhe o seu plano de economia subindo de nível.</p>
+        <ul class="selos">
+          <li><img src="/icons/3d/grafico.webp" alt="">Painel que mostra para onde vai cada real</li>
+          <li><img src="/icons/3d/trofeu.webp" alt="">Missões, XP e medalhas para manter o ritmo</li>
+          <li><img src="/icons/3d/escudo.webp" alt="">Seus dados salvos com segurança na sua conta</li>
+        </ul>
+        <!-- Já entrou neste aparelho antes: continuar com a mesma conta -->
+        <div class="continuar" id="continuar" hidden>
+          <a class="btn btn-conta" id="contaBtn" href="/oauth2/start?rd=%2F"><span class="avatar" id="contaLetra">R</span><span class="conta-txt"><small>Continuar como</small><b id="contaEmail">voce@email.com</b></span><span class="seta">›</span></a>
+          <button class="link" id="trocar" type="button">Entrar com outra conta</button>
+        </div>
+        <!-- Formas de entrar -->
+        <div class="formas" id="formas">
+          <a class="btn btn-google" id="google" href="/oauth2/start?rd=%2F"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar com Google</a>
+          <a class="btn btn-email" id="email" href="/entrar/email?rd=%2F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:22px;height:22px"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Entrar com e-mail</a>
+          <p class="miudo" id="dicaEmail">Sem senha: você recebe um código no e-mail.</p>
+          <button class="link" id="outraGoogle" type="button" hidden>Usar outra conta do Google</button>
+        </div>
+        <p class="miudo">7 dias grátis para testar · R$ 19,90/mês depois · cancele quando quiser</p>
+        <p class="miudo"><a href="/pub/instalar.html">Como instalar no celular</a></p>
+      </div>
+    </div>
+  </main>
+  <script src="/pub/entrar.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "poupei",
+  "private": true,
+  "type": "module",
+  "description": "PouPei: painel de finanças pessoais (PWA estático + serviço Python no VPS). Este package.json existe só para o lint; não vai para o servidor.",
+  "scripts": {
+    "lint": "eslint .",
+    "lint:rules": "node eslint-rules/verify.mjs",
+    "check:py": "python3 -m py_compile servidor/poupei-dados.py servidor/poupei-avisos.py",
+    "check": "npm run lint:rules && npm run lint && npm run check:py"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.13.0",
+    "globals": "^17.13.0"
+  }
+}

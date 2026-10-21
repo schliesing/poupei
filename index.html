@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>PouPei</title>
+  <meta name="description" content="Painel visual e gamificado para organizar suas finanças.">
+  <meta name="theme-color" content="#F4F2EE">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="PouPei">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PouPei">
+  <meta property="og:title" content="PouPei — suas finanças em jogo">
+  <meta property="og:description" content="Salário, gastos e um plano de economia com metas, num painel visual e gamificado.">
+  <meta property="og:url" content="https://poupei.licitatech.online/">
+  <meta property="og:image" content="https://poupei.licitatech.online/pub/img/og-poupei.jpg?v=2">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Porquinho verde do PouPei">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/pr-192.png?v=7">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=7">
+  <link rel="manifest" href="/manifest.json?v=7">
+  <link rel="preload" as="image" href="/icons/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="fundo" aria-hidden="true"></div>
+
+  <!-- Boas-vindas -->
+  <section id="onboarding" class="onboarding" hidden></section>
+
+  <!-- App -->
+  <div id="app" class="app" hidden>
+    <aside class="sidebar">
+      <div class="marca logo"><img class="logo-simbolo" src="/icons/logo.webp" alt=""><span class="logo-txt"><span class="w">Pou<b>Pei</b></span><small>suas finanças em jogo</small></span></div>
+      <nav class="nav" id="nav">
+        <button data-view="inicio" class="ativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><b>Início</b></button>
+        <button data-view="fluxo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg><b>Fluxo</b></button>
+        <button data-view="lancar" class="nav-fab" aria-label="Lançar gasto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><b>Lançar</b></button>
+        <button data-view="plano"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg><b>Plano</b></button>
+        <button data-view="conquistas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6Z"/><path d="M12 15c0-3-2.5-5-6-5 0 3 2.5 5 6 5Z"/></svg><b>Jornada</b></button>
+        <button data-view="planilha" class="so-desktop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M3.5 15h17M9.5 4v16"/></svg><b>Planilha</b></button>
+      </nav>
+      <div class="sidebar-nivel" id="sidebarNivel"></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="nome-linha"><h1 id="saudacao">Olá</h1><button class="nivel-chip" id="nivelChip" data-go="conquistas" aria-label="Seu nível"></button></div>
+          <div class="mes-sel">
+            <button id="mesAnt" aria-label="Mês anterior">‹</button>
+            <span id="mesTitulo">outubro</span>
+            <button id="mesProx" aria-label="Próximo mês">›</button>
+          </div>
+        </div>
+        <div class="top-acoes">
+          <div class="logo logo-mini so-mobile"><img class="logo-simbolo" src="/icons/logo.webp" alt=""><span class="logo-txt"><span class="w">Pou<b>Pei</b></span></span></div>
+          <button class="icone-btn so-mobile" data-go="planilha" aria-label="Planilha"><img src="/icons/3d/planilha.webp" alt=""></button>
+          <button class="icone-btn" id="sinoBtn" aria-label="Lembretes"><img src="/icons/3d/sino.webp" alt=""><em id="sinoNum" hidden>0</em></button>
+          <button class="icone-btn" id="ajustesBtn" aria-label="Ajustes"><img src="/icons/3d/engrenagem.webp" alt=""></button>
+        </div>
+      </header>
+      <div id="view" class="view"></div>
+    </main>
+  </div>
+
+  <!-- Painel de lembretes -->
+  <div class="gaveta" id="gaveta" hidden>
+    <div class="gaveta-fundo" data-fechar></div>
+    <div class="gaveta-corpo">
+      <div class="gaveta-topo"><h3>Lembretes</h3><button data-fechar class="icone-btn" style="font-size:18px">✕</button></div>
+      <div id="lembretesLista"></div>
+      <button class="btn sec" id="ativarAvisos">Receber avisos no celular</button>
+    </div>
+  </div>
+
+  <!-- Modal genérico -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-fundo" data-fechar></div>
+    <div class="modal-corpo" id="modalCorpo"></div>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <canvas id="confete" class="confete"></canvas>
+
+  <script src="vendor/xlsx.full.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

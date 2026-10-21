@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+graphify-out/
+__pycache__/
+*.pyc
+# registros das gerações de arte (grandes, sem valor de código)
+arte/log-*.txt
